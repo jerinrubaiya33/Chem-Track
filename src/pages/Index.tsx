@@ -51,6 +51,7 @@ const Index = () => {
   const [summaryFlash, setSummaryFlash] = useState(false);
   const [editTokenInput, setEditTokenInput] = useState("");
   const [isEditUnlocked, setIsEditUnlocked] = useState(getEditUnlockState);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [cloudSyncState, setCloudSyncState] = useState<CloudSyncState>(() => getCloudSyncState());
   const summarySectionRef = useRef<HTMLDivElement>(null);
   const hadCloudErrorRef = useRef(false);
@@ -151,20 +152,42 @@ const Index = () => {
           <div className="flex items-center gap-2">
             <Package className="h-5 w-5" />
             <span className="font-display font-bold text-sm">StockFlow Chemicals</span>
+            <button
+              type="button"
+              aria-label="Toggle search"
+              className="sm:hidden inline-flex items-center justify-center h-8 w-8 rounded-md border border-border bg-background ml-20"
+              onClick={() => setIsMobileSearchOpen((prev) => !prev)}
+            >
+              <Search className="h-4 w-4 " />
+            </button>
           </div>
           <div className="hidden sm:flex items-center w-full max-w-xs ml-6">
             <div className="relative w-full">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
-            <input
-              type="text"
-              placeholder="Search chemicals..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm outline-none ring-offset-background focus-visible:ring-1 focus-visible:ring-ring"
-            />
+              <input
+                type="text"
+                placeholder="Search chemicals..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm outline-none ring-offset-background focus-visible:ring-1 focus-visible:ring-ring"
+              />
             </div>
           </div>
         </div>
+        {isMobileSearchOpen && (
+          <div className="sm:hidden container max-w-6xl mx-auto px-4 pb-3">
+            <div className="relative w-full">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <input
+                type="text"
+                placeholder="Search chemicals..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="h-9 w-full rounded-md border border-border bg-background pl-9 pr-3 text-sm outline-none ring-offset-background focus-visible:ring-1 focus-visible:ring-ring"
+              />
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Main */}
@@ -172,7 +195,7 @@ const Index = () => {
         {/* Hero + Calendar side by side */}
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
           <div className="flex-1 ">
-            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mt-32 ">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mt-8 sm:mt-32 ">
               Shoe Chemical Storage<br />Management Dashboard
             </h1>
             <p className="mt-3 -muted-foreground max-w-lg text-base leading-relaxed">

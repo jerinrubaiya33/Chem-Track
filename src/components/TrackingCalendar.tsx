@@ -61,7 +61,7 @@ export default function TrackingCalendar({
 
   return (
     <>
-      <div className="border border-border rounded-lg p-5 bg-card shrink-0 w-full lg:w-[480px] mr-auto translate-x-[-36px]">
+      <div className="border border-border rounded-lg p-5 bg-card shrink-0 w-full lg:w-[480px] mr-auto translate-x-0 sm:translate-x-[-36px]">
         <Calendar
           mode="single"
           showOutsideDays={false}
@@ -69,10 +69,11 @@ export default function TrackingCalendar({
           onSelect={handleSelect}
           month={month}
           onMonthChange={setMonth}
-          className="p-0 -ml-6 pointer-events-auto"
+          className="p-0 pointer-events-auto"
           classNames={{
-            caption_label: "text-base mb-4 font-semibold",
+            caption_label: "text-base mb-4 mt-1 ml-8 sm:ml-6 font-semibold",
             nav_button: "h-9 w-9 -mt-2 ml-4",
+            nav_button_next: "absolute right-0 translate-x-7 sm:translate-x-0",
 
             /* ⬆ bigger weekday names */
             head_cell:
@@ -81,7 +82,7 @@ export default function TrackingCalendar({
             /* ⬆ bigger cells */
             cell: "h-14 w-14 p-0 relative ml-1 flex items-center justify-center",
 
-            day: "h-14 w-14 p-0 text-base font-medium aria-selected:opacity-100 flex items-center justify-center",
+            day: "h-[52px] w-[52px] sm:h-14 sm:w-14 p-0 text-base font-medium aria-selected:opacity-100 flex items-center justify-center",
           }}
           components={{
             DayContent: ({ date }) => {
@@ -89,7 +90,7 @@ export default function TrackingCalendar({
               return (
                 <div className="flex h-full w-full flex-col items-center justify-center leading-tight">
                   {/* ⬆ much bigger date number */}
-                  <span className="text-[18px] font-semibold">
+                  <span className="text-[20px] font-semibold">
                     {date.getDate()}
                   </span>
 
@@ -115,10 +116,11 @@ export default function TrackingCalendar({
             today,
           }}
           modifiersClassNames={{
-            today: "ring-2 ring-muted-foreground  ring-offset-background",
+            today: "ring-1 sm:ring-2 ring-muted-foreground ring-offset-background",
             stockIn: "bg-stock-in text-primary-foreground font-bold",
             stockOut: "bg-stock-out text-primary-foreground font-bold",
-            stockBoth: "bg-stock-both text-primary-foreground font-bold",
+            stockBoth:
+              "!bg-stock-both aria-selected:!bg-stock-both hover:!bg-stock-both focus:!bg-stock-both text-primary-foreground font-bold -translate-x-2 sm:translate-x-0",
           }}
         />
 
